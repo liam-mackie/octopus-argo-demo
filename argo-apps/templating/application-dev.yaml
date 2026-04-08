@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-templating-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: "https://github.com/liam-mackie/octopus-argo-demo.git"
+    targetRevision: HEAD
+    path: helm-chart
+    helm:
+      valueFiles:
+        - ../argo-apps/templating/values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: "dev"
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false

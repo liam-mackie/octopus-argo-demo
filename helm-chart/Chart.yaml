@@ -1,0 +1,6 @@
+apiVersion: v2
+name: octopus-demo
+description: A simple demo app for Octopus Deploy Kubernetes demos
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

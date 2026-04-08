@@ -1,0 +1,4 @@
+image:
+  repository: "ghcr.io/liam-mackie/octopus-argo-demo"
+  tag: "v1.0.0"
+bgColor: "green"

@@ -1,0 +1,29 @@
+stages:
+  - build
+
+variables:
+  IMAGE_NAME: "${CI_REGISTRY_IMAGE}"
+
+build:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+    - |
+      if [ -n "$CI_COMMIT_TAG" ]; then
+        TAG="${CI_COMMIT_TAG}"
+        docker build -t "${IMAGE_NAME}:${TAG}" -t "${IMAGE_NAME}:latest" ./app
+        docker push "${IMAGE_NAME}:${TAG}"
+        docker push "${IMAGE_NAME}:latest"
+      else
+        docker build -t "${IMAGE_NAME}:latest" ./app
+        docker push "${IMAGE_NAME}:latest"
+      fi
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
